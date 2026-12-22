@@ -1,0 +1,88 @@
+import { Camera, CameraResultType, CameraSource } from '@capacitor/camera';
+import { AppSurvival } from 'capacitor-app-survival';
+
+const note = document.getElementById('note');
+const photo = document.getElementById('photo');
+const banner = document.getElementById('banner');
+const logBox = document.getElementById('log');
+
+const DRAFT_KEY = 'draft';
+
+function log(message, data) {
+  const time = new Date().toLocaleTimeString('pt-BR');
+  const line = data === undefined ? message : `${message} ${JSON.stringify(data)}`;
+  logBox.textContent = `${time} ${line}\n${logBox.textContent}`;
+  console.log('[example]', line);
+}
+
+function saveDraft() {
+  localStorage.setItem(DRAFT_KEY, JSON.stringify({ note: note.value }));
+}
+
+function restoreDraft() {
+  const draft = JSON.parse(localStorage.getItem(DRAFT_KEY) || '{}');
+  note.value = draft.note || '';
+}
+
+function showPhoto(result) {
+  if (!result || !result.base64String) return;
+  photo.src = `data:image/${result.format || 'jpeg'};base64,${result.base64String}`;
+}
+
+restoreDraft();
+note.addEventListener('input', saveDraft);
+
+AppSurvival.onRestored(event => {
+  log('restored', {
+    plugin: `${event.pluginId}.${event.methodName}`,
+    context: event.context,
+    hasResult: !!event.result,
+    error: event.error
+  });
+  restoreDraft();
+  showPhoto(event.result);
+  banner.style.display = 'block';
+  banner.textContent = event.result
+    ? 'O app foi reaberto e a foto foi recuperada.'
+    : 'O app foi reaberto; a câmera foi cancelada.';
+});
+
+document.getElementById('take').addEventListener('click', async () => {
+  saveDraft();
+  banner.style.display = 'none';
+  try {
+    const result = await AppSurvival.guard(
+      () =>
+        Camera.getPhoto({
+          source: CameraSource.Camera,
+          resultType: CameraResultType.Base64,
+          quality: 80
+        }),
+      {
+        context: { field: 'foto', note: note.value, startedAt: new Date().toISOString() },
+        notification: {
+          title: 'App Survival aguardando a foto',
+          text: 'A inspeção continua aberta até a foto voltar.',
+          channelName: 'Câmera'
+        }
+      }
+    );
+    showPhoto(result);
+    log('photo returned normally');
+  } catch (error) {
+    log('camera ended', { message: error && error.message });
+  }
+});
+
+document.getElementById('status').addEventListener('click', async () => {
+  log('status', await AppSurvival.getStatus());
+});
+
+document.getElementById('exits').addEventListener('click', async () => {
+  const report = await AppSurvival.getUnreportedExits();
+  log('exits', report);
+  if (report) await AppSurvival.acknowledgeExits(report.until);
+});
+
+log('app started');
+AppSurvival.requestNotificationPermission().then(state => log('notifications', state));

@@ -1,0 +1,5 @@
+{
+  "appId": "dev.appsurvival.example",
+  "appName": "App Survival",
+  "webDir": "dist"
+}

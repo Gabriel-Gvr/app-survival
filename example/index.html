@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>App Survival</title>
+    <style>
+      body { font-family: system-ui, sans-serif; margin: 16px; color: #1d1d1f; }
+      h1 { font-size: 20px; }
+      label { display: block; margin: 12px 0 4px; font-weight: 600; }
+      input { width: 100%; padding: 10px; font-size: 16px; box-sizing: border-box; }
+      button { margin: 12px 8px 0 0; padding: 12px 16px; font-size: 16px; }
+      #banner { display: none; margin-top: 12px; padding: 12px; border-radius: 8px; background: #e6f4ea; }
+      #photo { display: block; max-width: 100%; margin-top: 12px; }
+      #log { margin-top: 16px; font: 12px/1.4 monospace; white-space: pre-wrap; background: #f4f4f5; padding: 8px; }
+    </style>
+  </head>
+  <body>
+    <h1>Inspeção de teste</h1>
+    <label for="note">Observação</label>
+    <input id="note" placeholder="Digite algo antes de abrir a câmera" />
+    <button id="take">Tirar foto</button>
+    <button id="status">Status</button>
+    <button id="exits">Encerramentos</button>
+    <div id="banner"></div>
+    <img id="photo" alt="" />
+    <div id="log"></div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
