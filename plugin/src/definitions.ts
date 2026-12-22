@@ -51,6 +51,7 @@ export interface AppSurvivalNative {
   getStatus(): Promise<{
     guarded: boolean;
     carryOver: boolean;
+    rendererRecoveryActive: boolean;
     rendererRecoveries: number;
   }>;
 }

@@ -7,10 +7,12 @@ import android.content.Context;
 import android.content.Intent;
 import android.content.pm.PackageInfo;
 import android.os.Build;
+import android.util.Log;
 import android.webkit.WebView;
 
 import androidx.core.content.ContextCompat;
 
+import com.getcapacitor.BridgeWebViewClient;
 import com.getcapacitor.JSArray;
 import com.getcapacitor.JSObject;
 import com.getcapacitor.Plugin;
@@ -36,6 +38,7 @@ public class AppSurvivalPlugin extends Plugin {
 
     private SurvivalStore store;
     private PendingCallCarryOver carryOver;
+    private volatile boolean rendererRecoveryActive;
 
     @Override
     public void load() {
@@ -46,7 +49,20 @@ public class AppSurvivalPlugin extends Plugin {
                 getConfig().getString("reopenMessage", "The screen stopped working. Your data saved on this device is kept."),
                 getConfig().getString("reopenButton", "Reopen"));
         RendererRecovery recovery = new RendererRecovery(getActivity(), store, texts);
-        bridge.executeOnMainThread(() -> bridge.addWebViewListener(recovery));
+        bridge.executeOnMainThread(() -> {
+            bridge.addWebViewListener(recovery);
+            rendererRecoveryActive = isBridgeWebViewClient();
+            if (!rendererRecoveryActive) {
+                Log.w("AppSurvival", "the WebView client is not a BridgeWebViewClient, so renderer recovery is off");
+            }
+        });
+    }
+
+    private boolean isBridgeWebViewClient() {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) {
+            return true;
+        }
+        return bridge.getWebView().getWebViewClient() instanceof BridgeWebViewClient;
     }
 
     @PluginMethod
@@ -102,6 +118,7 @@ public class AppSurvivalPlugin extends Plugin {
         JSObject result = new JSObject();
         result.put("guarded", GuardService.isRunning());
         result.put("carryOver", carryOver.hasPending());
+        result.put("rendererRecoveryActive", rendererRecoveryActive);
         result.put("rendererRecoveries", GuardRules.lossesInWindow(store.recoveryTimes(), System.currentTimeMillis()));
         call.resolve(result);
     }
