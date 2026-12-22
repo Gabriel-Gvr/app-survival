@@ -1,0 +1,42 @@
+name: Test
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: |
+            plugin/package-lock.json
+            example/package-lock.json
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+          cache: gradle
+
+      - name: Install the plugin
+        working-directory: plugin
+        run: npm ci
+
+      - name: Build the plugin
+        working-directory: plugin
+        run: npm run build
+
+      - name: Install the example app
+        working-directory: example
+        run: npm ci
+
+      - name: Run the tests
+        run: bash scripts/test.sh
