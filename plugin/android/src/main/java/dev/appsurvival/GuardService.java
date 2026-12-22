@@ -18,6 +18,7 @@ public class GuardService extends Service {
     static final String EXTRA_TITLE = "title";
     static final String EXTRA_TEXT = "text";
     static final String EXTRA_CHANNEL_NAME = "channelName";
+    static final String EXTRA_ICON = "icon";
     private static final String CHANNEL_ID = "app_survival_guard";
     private static final int NOTIFICATION_ID = 7341;
     private static volatile boolean running;
@@ -38,7 +39,8 @@ public class GuardService extends Service {
         String text = extra(intent, EXTRA_TEXT, "The app stays open until you come back.");
         createChannel(extra(intent, EXTRA_CHANNEL_NAME, "System screen guard"));
         Notification notification = new NotificationCompat.Builder(this, CHANNEL_ID)
-                .setSmallIcon(getApplicationInfo().icon)
+                .setSmallIcon(GuardRules.notificationIcon(
+                        intent == null ? 0 : intent.getIntExtra(EXTRA_ICON, 0), getApplicationInfo().icon))
                 .setContentTitle(title)
                 .setContentText(text)
                 .setPriority(NotificationCompat.PRIORITY_LOW)

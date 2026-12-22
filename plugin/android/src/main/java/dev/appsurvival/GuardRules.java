@@ -20,6 +20,10 @@ public final class GuardRules {
         return sdkInt >= SHORT_SERVICE_MIN_SDK ? 0L : OWN_TIMEOUT_MS;
     }
 
+    public static int notificationIcon(int configuredIcon, int appIcon) {
+        return configuredIcon != 0 ? configuredIcon : appIcon;
+    }
+
     public static boolean shouldEnd(String currentToken, String endingToken) {
         return endingToken == null || endingToken.equals(currentToken);
     }

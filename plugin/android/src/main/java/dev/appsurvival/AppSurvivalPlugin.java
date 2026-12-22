@@ -58,7 +58,8 @@ public class AppSurvivalPlugin extends Plugin {
         Intent intent = new Intent(getContext(), GuardService.class)
                 .putExtra(GuardService.EXTRA_TITLE, notification.getString("title"))
                 .putExtra(GuardService.EXTRA_TEXT, notification.getString("text"))
-                .putExtra(GuardService.EXTRA_CHANNEL_NAME, notification.getString("channelName"));
+                .putExtra(GuardService.EXTRA_CHANNEL_NAME, notification.getString("channelName"))
+                .putExtra(GuardService.EXTRA_ICON, configuredIcon());
         boolean guarded;
         try {
             ContextCompat.startForegroundService(getContext(), intent);
@@ -154,6 +155,14 @@ public class AppSurvivalPlugin extends Plugin {
         }
         store.acknowledge(until);
         call.resolve();
+    }
+
+    private int configuredIcon() {
+        String name = getConfig().getString("notificationIcon", null);
+        if (name == null || name.isEmpty()) {
+            return 0;
+        }
+        return getContext().getResources().getIdentifier(name, "drawable", getContext().getPackageName());
     }
 
     private JSObject processExit(ApplicationExitInfo info) {

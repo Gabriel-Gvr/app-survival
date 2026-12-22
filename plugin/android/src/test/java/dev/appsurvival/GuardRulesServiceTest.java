@@ -36,6 +36,20 @@ public class GuardRulesServiceTest {
     }
 
     @Test
+    public void usesTheConfiguredNotificationIcon() {
+        int icon = GuardRules.notificationIcon(0x7f080010, 0x7f0d0000);
+
+        assertEquals(0x7f080010, icon);
+    }
+
+    @Test
+    public void fallsBackToTheAppIconWhenNoneIsConfigured() {
+        int icon = GuardRules.notificationIcon(0, 0x7f0d0000);
+
+        assertEquals(0x7f0d0000, icon);
+    }
+
+    @Test
     public void namesALowMemoryKill() {
         String name = GuardRules.reasonName(3);
 
