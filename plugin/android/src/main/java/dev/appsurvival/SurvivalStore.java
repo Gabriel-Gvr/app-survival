@@ -9,6 +9,7 @@ import org.json.JSONObject;
 
 final class SurvivalStore {
     private static final String PREFS = "app_survival";
+    private static final String TOKEN = "token";
     private static final String CONTEXT = "context";
     private static final String STARTED_AT = "started_at";
     private static final String OPENED_AT = "opened_at";
@@ -24,8 +25,9 @@ final class SurvivalStore {
         preferences = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE);
     }
 
-    void begin(String contextJson, long now) {
+    void begin(String token, String contextJson, long now) {
         preferences.edit()
+                .putString(TOKEN, token)
                 .putString(CONTEXT, contextJson)
                 .putLong(STARTED_AT, now)
                 .putLong(OPENED_AT, now)
@@ -33,11 +35,15 @@ final class SurvivalStore {
     }
 
     void end(long now) {
-        SharedPreferences.Editor editor = preferences.edit().remove(CONTEXT).remove(STARTED_AT);
+        SharedPreferences.Editor editor = preferences.edit().remove(TOKEN).remove(CONTEXT).remove(STARTED_AT);
         if (isOpen(now)) {
             editor.putLong(CLOSED_AT, now);
         }
         editor.apply();
+    }
+
+    String currentToken() {
+        return preferences.getString(TOKEN, null);
     }
 
     String takeContext(long now) {

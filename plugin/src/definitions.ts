@@ -41,8 +41,8 @@ export type UnreportedExits = {
 };
 
 export interface AppSurvivalNative {
-  begin(options: GuardOptions): Promise<{ guarded: boolean }>;
-  end(): Promise<void>;
+  begin(options: GuardOptions): Promise<{ guarded: boolean; token: string }>;
+  end(options?: { token?: string }): Promise<void>;
   takeContext(): Promise<{ context: Record<string, unknown> | null }>;
   getUnreportedExits(): Promise<UnreportedExits>;
   acknowledgeExits(options: { until: number }): Promise<void>;

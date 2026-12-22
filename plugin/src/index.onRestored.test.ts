@@ -46,10 +46,10 @@ describe('onRestored', () => {
     );
   });
 
-  it('ends the guard once the restored result reaches the app', async () => {
+  it('ends whatever guard is on once the restored result reaches the app', async () => {
     await restore(restoredEvent());
 
-    expect(mocks.native.end).toHaveBeenCalledTimes(1);
+    expect(mocks.native.end).toHaveBeenCalledWith();
   });
 
   it('gives no saved context outside Android', async () => {

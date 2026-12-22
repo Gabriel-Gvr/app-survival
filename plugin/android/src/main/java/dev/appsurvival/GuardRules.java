@@ -19,6 +19,10 @@ public final class GuardRules {
         return sdkInt >= SHORT_SERVICE_MIN_SDK ? 0L : OWN_TIMEOUT_MS;
     }
 
+    public static boolean shouldEnd(String currentToken, String endingToken) {
+        return endingToken == null || endingToken.equals(currentToken);
+    }
+
     public static boolean isContextFresh(long startedAt, long now) {
         long age = now - startedAt;
         return startedAt > 0 && age >= 0 && age <= CONTEXT_MAX_AGE_MS;

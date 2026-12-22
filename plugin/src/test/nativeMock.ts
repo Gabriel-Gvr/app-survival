@@ -33,7 +33,7 @@ export function resetNative() {
   vi.clearAllMocks();
   mocks.platform = 'android';
   mocks.restoredListener = undefined;
-  mocks.native.begin.mockResolvedValue({ guarded: true });
+  mocks.native.begin.mockResolvedValue({ guarded: true, token: 'guard-1' });
   mocks.native.end.mockResolvedValue(undefined);
   mocks.native.takeContext.mockResolvedValue({ context: { field: 'photo' } });
   mocks.native.checkPermissions.mockResolvedValue({ notifications: 'granted' });

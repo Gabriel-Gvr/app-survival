@@ -34,10 +34,10 @@ describe('guard', () => {
     expect(result).toBe('photo');
   });
 
-  it('ends the guard after the system screen returns', async () => {
+  it('ends only its own guard after the system screen returns', async () => {
     await AppSurvival.guard(() => Promise.resolve('photo'));
 
-    expect(mocks.native.end).toHaveBeenCalledTimes(1);
+    expect(mocks.native.end).toHaveBeenCalledWith({ token: 'guard-1' });
   });
 
   it('ends the guard when the system screen fails', async () => {

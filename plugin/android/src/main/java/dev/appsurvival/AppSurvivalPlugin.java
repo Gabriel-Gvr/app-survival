@@ -25,6 +25,7 @@ import org.json.JSONObject;
 
 import java.util.Collections;
 import java.util.List;
+import java.util.UUID;
 
 @CapacitorPlugin(
         name = "AppSurvival",
@@ -47,7 +48,8 @@ public class AppSurvivalPlugin extends Plugin {
     @PluginMethod
     public void begin(PluginCall call) {
         JSObject context = call.getObject("context");
-        store.begin(context == null ? null : context.toString(), System.currentTimeMillis());
+        String token = UUID.randomUUID().toString();
+        store.begin(token, context == null ? null : context.toString(), System.currentTimeMillis());
         JSObject notification = call.getObject("notification", new JSObject());
         Intent intent = new Intent(getContext(), GuardService.class)
                 .putExtra(GuardService.EXTRA_TITLE, notification.getString("title"))
@@ -62,11 +64,16 @@ public class AppSurvivalPlugin extends Plugin {
         }
         JSObject result = new JSObject();
         result.put("guarded", guarded);
+        result.put("token", token);
         call.resolve(result);
     }
 
     @PluginMethod
     public void end(PluginCall call) {
+        if (!GuardRules.shouldEnd(store.currentToken(), call.getString("token"))) {
+            call.resolve();
+            return;
+        }
         getContext().stopService(new Intent(getContext(), GuardService.class));
         store.end(System.currentTimeMillis());
         carryOver.clear();

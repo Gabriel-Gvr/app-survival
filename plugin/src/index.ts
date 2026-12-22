@@ -16,14 +16,14 @@ const isAndroid = () => Capacitor.getPlatform() === 'android';
 
 async function guard<T>(run: () => Promise<T>, options: GuardOptions = {}) {
   if (!isAndroid()) return run();
-  await Native.begin({
+  const { token } = await Native.begin({
     context: options.context,
     notification: options.notification
   });
   try {
     return await run();
   } finally {
-    await Native.end();
+    await Native.end({ token });
   }
 }
 
