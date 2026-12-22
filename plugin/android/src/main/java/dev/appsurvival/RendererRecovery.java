@@ -7,16 +7,32 @@ import android.view.ViewGroup;
 import android.webkit.RenderProcessGoneDetail;
 import android.webkit.WebView;
 
+import androidx.appcompat.app.AlertDialog;
+
 import com.getcapacitor.WebViewListener;
 
 final class RendererRecovery extends WebViewListener {
+    static final class DialogTexts {
+        final String title;
+        final String message;
+        final String button;
+
+        DialogTexts(String title, String message, String button) {
+            this.title = title;
+            this.message = message;
+            this.button = button;
+        }
+    }
+
     private final Activity activity;
     private final SurvivalStore store;
+    private final DialogTexts texts;
     private boolean handled;
 
-    RendererRecovery(Activity activity, SurvivalStore store) {
+    RendererRecovery(Activity activity, SurvivalStore store, DialogTexts texts) {
         this.activity = activity;
         this.store = store;
+        this.texts = texts;
     }
 
     @Override
@@ -31,13 +47,30 @@ final class RendererRecovery extends WebViewListener {
         long[] lossTimes = store.addRecoveryTime(now);
         Log.w("AppSurvival", "renderer gone; crashed=" + crashed + ", lossesInLastMinute="
                 + GuardRules.lossesInWindow(lossTimes, now));
-        if (!GuardRules.shouldRecreate(lossTimes, now)) {
-            return false;
-        }
         if (webView.getParent() instanceof ViewGroup) {
             ((ViewGroup) webView.getParent()).removeView(webView);
         }
-        activity.runOnUiThread(activity::recreate);
+        if (GuardRules.shouldRecreate(lossTimes, now)) {
+            activity.runOnUiThread(activity::recreate);
+        } else {
+            activity.runOnUiThread(this::showReopenDialog);
+        }
         return true;
+    }
+
+    private void showReopenDialog() {
+        if (activity.isFinishing() || activity.isDestroyed()) {
+            return;
+        }
+        Log.w("AppSurvival", "renderer keeps dying; asking the user to reopen");
+        new AlertDialog.Builder(activity)
+                .setTitle(texts.title)
+                .setMessage(texts.message)
+                .setCancelable(false)
+                .setPositiveButton(texts.button, (dialog, which) -> {
+                    store.clearRecoveryTimes();
+                    activity.recreate();
+                })
+                .show();
     }
 }

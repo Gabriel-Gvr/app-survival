@@ -118,6 +118,10 @@ final class SurvivalStore {
         return times;
     }
 
+    void clearRecoveryTimes() {
+        preferences.edit().remove(RECOVERIES).commit();
+    }
+
     long[] recoveryTimes() {
         try {
             JSONArray json = new JSONArray(preferences.getString(RECOVERIES, "[]"));

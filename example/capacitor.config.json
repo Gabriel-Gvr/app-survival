@@ -1,5 +1,12 @@
 {
   "appId": "dev.appsurvival.example",
   "appName": "App Survival",
-  "webDir": "dist"
+  "webDir": "dist",
+  "plugins": {
+    "AppSurvival": {
+      "reopenTitle": "O app precisa ser reaberto",
+      "reopenMessage": "A tela parou de funcionar. O que você preencheu neste aparelho continua salvo.",
+      "reopenButton": "Reabrir"
+    }
+  }
 }

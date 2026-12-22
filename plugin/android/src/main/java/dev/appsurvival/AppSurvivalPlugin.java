@@ -41,7 +41,11 @@ public class AppSurvivalPlugin extends Plugin {
     public void load() {
         store = new SurvivalStore(getContext());
         carryOver = PendingCallCarryOver.install(getActivity().getApplication());
-        RendererRecovery recovery = new RendererRecovery(getActivity(), store);
+        RendererRecovery.DialogTexts texts = new RendererRecovery.DialogTexts(
+                getConfig().getString("reopenTitle", "The app needs to reopen"),
+                getConfig().getString("reopenMessage", "The screen stopped working. Your data saved on this device is kept."),
+                getConfig().getString("reopenButton", "Reopen"));
+        RendererRecovery recovery = new RendererRecovery(getActivity(), store, texts);
         bridge.executeOnMainThread(() -> bridge.addWebViewListener(recovery));
     }
 
