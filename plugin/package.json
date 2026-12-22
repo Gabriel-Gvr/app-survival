@@ -7,7 +7,7 @@
   "types": "dist/index.d.ts",
   "files": [
     "dist/",
-    "android/src/",
+    "android/src/main/",
     "android/build.gradle"
   ],
   "scripts": {
