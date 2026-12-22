@@ -33,3 +33,12 @@ Run `monitor.sh` in a second terminal during each scenario.
    `guard timed out` and no ANR follows. Take the photo, then run `short-timeout.sh off`.
 
 `exit-info.sh` tells a kill by `kill-app.sh` (`SIGNALED`) from a real kill by Android (`LOW_MEMORY`).
+
+## Known limits
+
+- **Gallery (Android photo picker).** The photo picker opens over the app, which stays visible behind
+  it (`TOP`), so Android does not save the activity state. If the process dies while the picker is
+  open, Android logs `Force removing ActivityRecord ... app died, no saved state` and nothing can be
+  restored, by the plugin or by Capacitor. A visible app is only killed under extreme memory
+  pressure, so `kill-app.sh` with the picker open forces a case that rarely happens. Checked on a
+  Galaxy A15, Android 16.

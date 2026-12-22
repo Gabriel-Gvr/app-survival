@@ -47,19 +47,19 @@ AppSurvival.onRestored(event => {
     : 'O app foi reaberto; a câmera foi cancelada.';
 });
 
-document.getElementById('take').addEventListener('click', async () => {
+async function getPhoto(source, field) {
   saveDraft();
   banner.style.display = 'none';
   try {
     const result = await AppSurvival.guard(
       () =>
         Camera.getPhoto({
-          source: CameraSource.Camera,
+          source,
           resultType: CameraResultType.Base64,
           quality: 80
         }),
       {
-        context: { field: 'foto', note: note.value, startedAt: new Date().toISOString() },
+        context: { field, note: note.value, startedAt: new Date().toISOString() },
         notification: {
           title: 'App Survival aguardando a foto',
           text: 'A inspeção continua aberta até a foto voltar.',
@@ -68,11 +68,14 @@ document.getElementById('take').addEventListener('click', async () => {
       }
     );
     showPhoto(result);
-    log('photo returned normally');
+    log('photo returned normally', { field });
   } catch (error) {
-    log('camera ended', { message: error && error.message });
+    log('photo ended', { field, message: error && error.message });
   }
-});
+}
+
+document.getElementById('take').addEventListener('click', () => getPhoto(CameraSource.Camera, 'camera'));
+document.getElementById('pick').addEventListener('click', () => getPhoto(CameraSource.Photos, 'gallery'));
 
 document.getElementById('status').addEventListener('click', async () => {
   log('status', await AppSurvival.getStatus());
