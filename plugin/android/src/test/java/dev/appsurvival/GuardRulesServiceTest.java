@@ -6,7 +6,7 @@ import android.content.pm.ServiceInfo;
 
 import org.junit.Test;
 
-public class GuardRulesNamesTest {
+public class GuardRulesServiceTest {
     @Test
     public void usesTheShortServiceTypeFromAndroid14() {
         int type = GuardRules.foregroundServiceType(34);
@@ -19,6 +19,20 @@ public class GuardRulesNamesTest {
         int type = GuardRules.foregroundServiceType(33);
 
         assertEquals(0, type);
+    }
+
+    @Test
+    public void leavesTheTimeLimitToAndroidFromAndroid14() {
+        long timeout = GuardRules.ownTimeoutMs(34);
+
+        assertEquals(0L, timeout);
+    }
+
+    @Test
+    public void stopsTheGuardByItselfAfterThreeMinutesBeforeAndroid14() {
+        long timeout = GuardRules.ownTimeoutMs(33);
+
+        assertEquals(180_000L, timeout);
     }
 
     @Test

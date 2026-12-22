@@ -6,12 +6,17 @@ public final class GuardRules {
     public static final int SHORT_SERVICE_MIN_SDK = 34;
     public static final long CONTEXT_MAX_AGE_MS = 30L * 60L * 1000L;
     public static final int MAX_RENDERER_RECOVERIES = 2;
+    public static final long OWN_TIMEOUT_MS = 3L * 60L * 1000L;
 
     private GuardRules() {
     }
 
     public static int foregroundServiceType(int sdkInt) {
         return sdkInt >= SHORT_SERVICE_MIN_SDK ? ServiceInfo.FOREGROUND_SERVICE_TYPE_SHORT_SERVICE : 0;
+    }
+
+    public static long ownTimeoutMs(int sdkInt) {
+        return sdkInt >= SHORT_SERVICE_MIN_SDK ? 0L : OWN_TIMEOUT_MS;
     }
 
     public static boolean isContextFresh(long startedAt, long now) {
