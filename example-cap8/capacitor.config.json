@@ -1,0 +1,13 @@
+{
+  "appId": "dev.appsurvival.example8",
+  "appName": "App Survival 8",
+  "webDir": "dist",
+  "plugins": {
+    "AppSurvival": {
+      "notificationIcon": "ic_stat_guard",
+      "reopenTitle": "O app precisa ser reaberto",
+      "reopenMessage": "A tela parou de funcionar. O que você preencheu neste aparelho continua salvo.",
+      "reopenButton": "Reabrir"
+    }
+  }
+}

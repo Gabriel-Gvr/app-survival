@@ -1,7 +1,8 @@
 # Device test scripts
 
 Scripts to reproduce, on a real Android device, every path the plugin handles. They drive the
-example app (`dev.appsurvival.example`); set `PKG` to test another app built in debug mode.
+Capacitor 7 example app (`dev.appsurvival.example`); use `PKG=dev.appsurvival.example8` for the
+Capacitor 8 example, or set `PKG` to test another app built in debug mode.
 
 Requirements: `adb` (on `PATH`, in `ANDROID_HOME`, or the default Android Studio SDK path),
 Node 22+ for `cdp-call.mjs`, a debug build, and one device connected. With several devices,

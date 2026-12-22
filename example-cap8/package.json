@@ -1,0 +1,21 @@
+{
+  "name": "app-survival-example-cap8",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "build": "vite build",
+    "android": "vite build && npx cap sync android"
+  },
+  "dependencies": {
+    "@capacitor/android": "^8.7.0",
+    "@capacitor/app": "^8.1.0",
+    "@capacitor/camera": "^8.2.0",
+    "@capacitor/core": "^8.7.0",
+    "capacitor-app-survival": "file:../plugin"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^8.7.0",
+    "vite": "^6.0.0"
+  }
+}
