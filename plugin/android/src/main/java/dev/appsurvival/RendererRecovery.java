@@ -20,21 +20,18 @@ final class RendererRecovery extends WebViewListener {
     }
 
     @Override
-    public void onPageLoaded(WebView webView) {
-        store.resetRecoveries();
-    }
-
-    @Override
     public boolean onRenderProcessGone(WebView webView, RenderProcessGoneDetail detail) {
         if (handled) {
             return true;
         }
         handled = true;
         boolean crashed = Build.VERSION.SDK_INT >= Build.VERSION_CODES.O && detail.didCrash();
-        store.recordRendererLoss(System.currentTimeMillis(), crashed);
-        int attempts = store.incrementRecoveries();
-        Log.w("AppSurvival", "renderer gone; crashed=" + crashed + ", attempt=" + attempts);
-        if (!GuardRules.shouldRecreate(attempts)) {
+        long now = System.currentTimeMillis();
+        store.recordRendererLoss(now, crashed);
+        long[] lossTimes = store.addRecoveryTime(now);
+        Log.w("AppSurvival", "renderer gone; crashed=" + crashed + ", lossesInLastMinute="
+                + GuardRules.lossesInWindow(lossTimes, now));
+        if (!GuardRules.shouldRecreate(lossTimes, now)) {
             return false;
         }
         if (webView.getParent() instanceof ViewGroup) {

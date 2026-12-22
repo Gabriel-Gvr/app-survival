@@ -6,6 +6,7 @@ public final class GuardRules {
     public static final int SHORT_SERVICE_MIN_SDK = 34;
     public static final long CONTEXT_MAX_AGE_MS = 30L * 60L * 1000L;
     public static final int MAX_RENDERER_RECOVERIES = 2;
+    public static final long RENDERER_WINDOW_MS = 60L * 1000L;
     public static final long OWN_TIMEOUT_MS = 3L * 60L * 1000L;
 
     private GuardRules() {
@@ -28,8 +29,23 @@ public final class GuardRules {
         return startedAt > 0 && age >= 0 && age <= CONTEXT_MAX_AGE_MS;
     }
 
-    public static boolean shouldRecreate(int attempts) {
-        return attempts >= 1 && attempts <= MAX_RENDERER_RECOVERIES;
+    public static boolean isInWindow(long lossTime, long now) {
+        return lossTime <= now && now - lossTime <= RENDERER_WINDOW_MS;
+    }
+
+    public static int lossesInWindow(long[] lossTimes, long now) {
+        int count = 0;
+        for (long time : lossTimes) {
+            if (isInWindow(time, now)) {
+                count++;
+            }
+        }
+        return count;
+    }
+
+    public static boolean shouldRecreate(long[] lossTimes, long now) {
+        int losses = lossesInWindow(lossTimes, now);
+        return losses >= 1 && losses <= MAX_RENDERER_RECOVERIES;
     }
 
     public static boolean wasOpenAt(long openedAt, long closedAt, long timestamp) {

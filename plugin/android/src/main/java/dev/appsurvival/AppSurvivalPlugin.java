@@ -97,7 +97,7 @@ public class AppSurvivalPlugin extends Plugin {
         JSObject result = new JSObject();
         result.put("guarded", GuardService.isRunning());
         result.put("carryOver", carryOver.hasPending());
-        result.put("rendererRecoveries", store.recoveries());
+        result.put("rendererRecoveries", GuardRules.lossesInWindow(store.recoveryTimes(), System.currentTimeMillis()));
         call.resolve(result);
     }
 

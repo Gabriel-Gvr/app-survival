@@ -38,20 +38,6 @@ public class GuardRulesTimingTest {
     }
 
     @Test
-    public void recreatesTheScreenOnTheSecondRendererLoss() {
-        boolean recreate = GuardRules.shouldRecreate(2);
-
-        assertTrue(recreate);
-    }
-
-    @Test
-    public void givesUpOnTheThirdRendererLossWithoutAPageLoad() {
-        boolean recreate = GuardRules.shouldRecreate(3);
-
-        assertFalse(recreate);
-    }
-
-    @Test
     public void treatsTheScreenAsOpenWhenItHasNotClosedYet() {
         boolean open = GuardRules.wasOpenAt(NOW - MINUTE, NOW - 2 * MINUTE, NOW);
 

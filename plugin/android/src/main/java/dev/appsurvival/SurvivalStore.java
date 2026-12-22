@@ -16,7 +16,7 @@ final class SurvivalStore {
     private static final String CLOSED_AT = "closed_at";
     private static final String LAST_REPORTED_AT = "last_reported_at";
     private static final String RENDERER_LOSSES = "renderer_losses";
-    private static final String RECOVERIES = "renderer_recoveries";
+    private static final String RECOVERIES = "renderer_recovery_times";
     private static final int MAX_RENDERER_LOSSES = 20;
 
     private final SharedPreferences preferences;
@@ -102,17 +102,32 @@ final class SurvivalStore {
         }
     }
 
-    int incrementRecoveries() {
-        int attempts = preferences.getInt(RECOVERIES, 0) + 1;
-        preferences.edit().putInt(RECOVERIES, attempts).commit();
-        return attempts;
+    long[] addRecoveryTime(long now) {
+        JSONArray json = new JSONArray();
+        for (long time : recoveryTimes()) {
+            if (GuardRules.isInWindow(time, now)) {
+                json.put(time);
+            }
+        }
+        json.put(now);
+        preferences.edit().putString(RECOVERIES, json.toString()).commit();
+        long[] times = new long[json.length()];
+        for (int index = 0; index < json.length(); index++) {
+            times[index] = json.optLong(index);
+        }
+        return times;
     }
 
-    void resetRecoveries() {
-        preferences.edit().putInt(RECOVERIES, 0).apply();
-    }
-
-    int recoveries() {
-        return preferences.getInt(RECOVERIES, 0);
+    long[] recoveryTimes() {
+        try {
+            JSONArray json = new JSONArray(preferences.getString(RECOVERIES, "[]"));
+            long[] times = new long[json.length()];
+            for (int index = 0; index < json.length(); index++) {
+                times[index] = json.optLong(index);
+            }
+            return times;
+        } catch (JSONException ignored) {
+            return new long[0];
+        }
     }
 }
