@@ -55,6 +55,7 @@ if (useSurvival) {
     banner.textContent = event.result
       ? 'Android closed the app. Your notes and the photo are back.'
       : 'Android closed the app. The camera was cancelled.';
+    window.scrollTo(0, 0);
   });
 }
 
