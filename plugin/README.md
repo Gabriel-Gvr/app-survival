@@ -2,7 +2,7 @@
 
 [![npm](https://img.shields.io/npm/v/capacitor-app-survival)](https://www.npmjs.com/package/capacitor-app-survival)
 [![Test](https://github.com/Gabriel-Gvr/app-survival/actions/workflows/test.yml/badge.svg)](https://github.com/Gabriel-Gvr/app-survival/actions/workflows/test.yml)
-[![license](https://img.shields.io/npm/l/capacitor-app-survival)](./LICENSE)
+[![license](https://img.shields.io/badge/license-AGPL--3.0%20or%20commercial-blue)](./LICENSING.md)
 
 ![Without App Survival the notes and the photo are lost; with it they come back](https://raw.githubusercontent.com/Gabriel-Gvr/app-survival/main/docs/demo.gif)
 
@@ -120,6 +120,11 @@ The plugin declares a foreground service of type `shortService`. Google Play exe
 foreground service criteria ("foreground service types systemExempted or shortService"). No text says
 whether an app that only uses `shortService` must fill in the foreground service declaration in Play
 Console: check it on your first submission.
+
+## License
+
+Dual licensed: [AGPL-3.0](./LICENSE) for open-source apps, or a commercial license for closed-source
+apps. See [LICENSING.md](./LICENSING.md).
 
 ## Development
 

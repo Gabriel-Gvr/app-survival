@@ -2,7 +2,7 @@
 
 [![npm](https://img.shields.io/npm/v/capacitor-app-survival)](https://www.npmjs.com/package/capacitor-app-survival)
 [![Test](https://github.com/Gabriel-Gvr/app-survival/actions/workflows/test.yml/badge.svg)](https://github.com/Gabriel-Gvr/app-survival/actions/workflows/test.yml)
-[![license](https://img.shields.io/badge/license-MIT-blue)](./LICENSE)
+[![license](https://img.shields.io/badge/license-AGPL--3.0%20or%20commercial-blue)](./LICENSING.md)
 
 **Your Capacitor app restarts after the camera and the photo is gone? Android killed it.**
 
@@ -61,4 +61,6 @@ Capacitor 7 and 8, Android. Full documentation, API, configuration and limits:
 
 ## License
 
-MIT
+Dual licensed: [AGPL-3.0](./LICENSE) for open-source apps, or a commercial license for closed-source
+apps. See [LICENSING.md](./LICENSING.md). Contributions require agreeing to the CLA in
+[CONTRIBUTING.md](./CONTRIBUTING.md).

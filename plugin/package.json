@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "description": "Stops Android from killing your Capacitor app while the camera or another system screen is open, and restores the photo and the screen when it does.",
   "author": "Gabriel Vieira",
-  "license": "MIT",
+  "license": "AGPL-3.0-only",
   "homepage": "https://github.com/Gabriel-Gvr/app-survival#readme",
   "repository": {
     "type": "git",
@@ -38,7 +38,8 @@
     "dist/",
     "android/src/main/",
     "android/build.gradle",
-    "LICENSE"
+    "LICENSE",
+    "LICENSING.md"
   ],
   "scripts": {
     "build": "tsc -p tsconfig.json",
