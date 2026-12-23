@@ -5,9 +5,9 @@
   "plugins": {
     "AppSurvival": {
       "notificationIcon": "ic_stat_guard",
-      "reopenTitle": "O app precisa ser reaberto",
-      "reopenMessage": "A tela parou de funcionar. O que você preencheu neste aparelho continua salvo.",
-      "reopenButton": "Reabrir"
+      "reopenTitle": "The app needs to reopen",
+      "reopenMessage": "The screen stopped working. What you filled in on this device is kept.",
+      "reopenButton": "Reopen"
     }
   }
 }

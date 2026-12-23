@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="pt-BR">
+<html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -8,7 +8,9 @@
       body { font-family: system-ui, sans-serif; margin: 16px; color: #1d1d1f; }
       h1 { font-size: 20px; }
       label { display: block; margin: 12px 0 4px; font-weight: 600; }
-      input { width: 100%; padding: 10px; font-size: 16px; box-sizing: border-box; }
+      input[type='text'] { width: 100%; padding: 10px; font-size: 16px; box-sizing: border-box; }
+      .toggle { display: flex; align-items: center; gap: 8px; font-weight: 600; }
+      .toggle input { width: 22px; height: 22px; }
       button { margin: 12px 8px 0 0; padding: 12px 16px; font-size: 16px; }
       #banner { display: none; margin-top: 12px; padding: 12px; border-radius: 8px; background: #e6f4ea; }
       #photo { display: block; max-width: 100%; margin-top: 12px; }
@@ -16,13 +18,14 @@
     </style>
   </head>
   <body>
-    <h1>Inspeção de teste</h1>
-    <label for="note">Observação</label>
-    <input id="note" placeholder="Digite algo antes de abrir a câmera" />
-    <button id="take">Tirar foto</button>
-    <button id="pick">Escolher da galeria</button>
+    <h1>Site inspection</h1>
+    <label class="toggle"><input id="survival" type="checkbox" checked /> Use App Survival</label>
+    <label for="note">Notes</label>
+    <input id="note" type="text" placeholder="Type something before opening the camera" />
+    <button id="take">Take photo</button>
+    <button id="pick">Pick from gallery</button>
     <button id="status">Status</button>
-    <button id="exits">Encerramentos</button>
+    <button id="exits">Exits</button>
     <div id="banner"></div>
     <img id="photo" alt="" />
     <div id="log"></div>
