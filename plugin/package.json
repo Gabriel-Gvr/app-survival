@@ -1,14 +1,44 @@
 {
   "name": "capacitor-app-survival",
   "version": "0.1.0",
-  "description": "Keeps a Capacitor Android app alive while a system screen is open and restores it when Android kills it anyway.",
+  "description": "Stops Android from killing your Capacitor app while the camera or another system screen is open, and restores the photo and the screen when it does.",
+  "author": "Gabriel Vieira",
+  "license": "MIT",
+  "homepage": "https://github.com/Gabriel-Gvr/app-survival#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Gabriel-Gvr/app-survival.git",
+    "directory": "plugin"
+  },
+  "bugs": {
+    "url": "https://github.com/Gabriel-Gvr/app-survival/issues"
+  },
+  "keywords": [
+    "capacitor",
+    "capacitor-plugin",
+    "ionic",
+    "android",
+    "camera",
+    "photo",
+    "process-death",
+    "app-restart",
+    "low-memory-killer",
+    "lmkd",
+    "foreground-service",
+    "shortService",
+    "webview",
+    "onRenderProcessGone",
+    "appRestoredResult",
+    "application-exit-info"
+  ],
   "type": "module",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
   "files": [
     "dist/",
     "android/src/main/",
-    "android/build.gradle"
+    "android/build.gradle",
+    "LICENSE"
   ],
   "scripts": {
     "build": "tsc -p tsconfig.json",
@@ -28,7 +58,5 @@
     "@capacitor/core": "^7.0.0",
     "typescript": "^5.6.0",
     "vitest": "^3.2.7"
-  },
-  "license": "UNLICENSED",
-  "private": true
+  }
 }
