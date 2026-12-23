@@ -1,5 +1,9 @@
 # capacitor-app-survival
 
+[![npm](https://img.shields.io/npm/v/capacitor-app-survival)](https://www.npmjs.com/package/capacitor-app-survival)
+[![Test](https://github.com/Gabriel-Gvr/app-survival/actions/workflows/test.yml/badge.svg)](https://github.com/Gabriel-Gvr/app-survival/actions/workflows/test.yml)
+[![license](https://img.shields.io/npm/l/capacitor-app-survival)](./LICENSE)
+
 Keeps a Capacitor Android app alive while a system screen (the camera, the photo picker, a document
 scanner) is open, and brings the user back to the same point with the result when Android kills the
 app anyway.
@@ -15,6 +19,18 @@ the photo (`appRestoredResult`); this plugin does the rest:
 | Restore | Saves a context of your choice before opening the screen and gives it back with the result if the app was killed, also after two kills in a row. |
 | Renderer recovery | Recreates the screen when only the WebView dies, and asks the user to reopen it after two losses within a minute. |
 | Exit reports | Tells the app why Android ended its previous processes and whether a system screen was open. |
+
+## Symptoms this fixes
+
+- The Android app restarts, reloads or goes back to the home screen after taking a photo with
+  `@capacitor/camera` (`CameraSource.Camera`).
+- The photo is lost after the camera, and so is what the user was filling in.
+- It happens again and again on some phones, and turning off the native camera makes it stop.
+- `appRestoredResult` fires but the app does not know where to put the photo.
+- The WebView goes blank or the app shows "needs to be reopened" after the camera
+  (`onRenderProcessGone`).
+- `dumpsys activity exit-info` shows `LOW_MEMORY` kills while the camera was open, with no crash and no
+  `OutOfMemoryError`.
 
 Android only. On iOS and the web, `guard()` simply runs the function you give it: there the camera
 opens inside the app process.
