@@ -4,6 +4,8 @@
 [![Test](https://github.com/Gabriel-Gvr/app-survival/actions/workflows/test.yml/badge.svg)](https://github.com/Gabriel-Gvr/app-survival/actions/workflows/test.yml)
 [![license](https://img.shields.io/npm/l/capacitor-app-survival)](./LICENSE)
 
+![Without App Survival the notes and the photo are lost; with it they come back](https://raw.githubusercontent.com/Gabriel-Gvr/app-survival/main/docs/demo.gif)
+
 Keeps a Capacitor Android app alive while a system screen (the camera, the photo picker, a document
 scanner) is open, and brings the user back to the same point with the result when Android kills the
 app anyway.

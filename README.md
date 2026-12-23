@@ -6,6 +6,8 @@
 
 **Your Capacitor app restarts after the camera and the photo is gone? Android killed it.**
 
+![Without App Survival the notes and the photo are lost; with it they come back](./docs/demo.gif)
+
 When a Capacitor app opens the system camera, the camera app comes to the front and your app becomes
 the "previous app". Android's low memory killer picks processes by priority (`oom_score_adj`), not by
 size, and the previous app (700) is next in line. On a 4 GB phone the app was killed about 10 seconds
